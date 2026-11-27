@@ -193,7 +193,9 @@ const AIAssistantChatBody: React.FC<AIAssistantChatBodyProps> = ({
 				)}
 			</ClayForm>
 
-			<AIAssistantFooterDisclaimer />
+			<AIAssistantFooterDisclaimer
+				chatsWillBeSaved={chat.chatsWillBeSaved}
+			/>
 		</>
 	);
 };

@@ -5,13 +5,23 @@
 
 import React from 'react';
 
-export default function AIAssistantFooterDisclaimer() {
+interface AIAssistantFooterDisclaimerProps {
+	chatsWillBeSaved?: boolean;
+}
+
+export default function AIAssistantFooterDisclaimer({
+	chatsWillBeSaved = false,
+}: AIAssistantFooterDisclaimerProps) {
 	return (
 		<div className="ai-assistant-chat__footer-disclaimer">
 			<span className="ai-assistant-chat__footer-disclaimer-text">
-				{Liferay.Language.get(
-					'ai-generated-responses-may-be-inaccurate'
-				)}
+				{chatsWillBeSaved
+					? Liferay.Language.get(
+							'chats-are-saved-please-do-not-enter-personal-information'
+						)
+					: Liferay.Language.get(
+							'ai-generated-responses-may-be-inaccurate'
+						)}
 			</span>
 		</div>
 	);

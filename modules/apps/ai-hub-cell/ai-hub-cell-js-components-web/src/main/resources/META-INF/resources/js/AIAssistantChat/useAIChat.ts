@@ -50,6 +50,7 @@ export interface AIChatReportContext {
 }
 
 export interface AIChat {
+	chatsWillBeSaved: boolean;
 	contextRef: React.MutableRefObject<ChatContext | undefined>;
 	feedbackGiven: Record<number, boolean>;
 	fileUploadSelectorRef: React.MutableRefObject<string | undefined>;
@@ -102,6 +103,7 @@ export default function useAIChat({
 	sessionKey,
 	triggerRef,
 }: UseAIChatProps): AIChat {
+	const [chatsRefused, setChatsRefused] = useState<boolean>(false);
 	const [feedbackGiven, setFeedbackGiven] = useState<Record<number, boolean>>(
 		{}
 	);
@@ -438,6 +440,8 @@ export default function useAIChat({
 		// until the next page load
 
 		chatsRefusedRef.current = true;
+
+		setChatsRefused(true);
 
 		return null;
 	}, []);
@@ -878,6 +882,7 @@ export default function useAIChat({
 	}, []);
 
 	return {
+		chatsWillBeSaved: !chatsRefused && isChatStorageEnabled(),
 		contextRef,
 		feedbackGiven,
 		fileUploadSelectorRef,
