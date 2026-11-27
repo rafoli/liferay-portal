@@ -10,13 +10,17 @@ import React from 'react';
 
 interface AIAssistantPanelHeaderProps {
 	expanded?: boolean;
+	newChatDisabled?: boolean;
 	onClose: () => void;
+	onNewChat?: () => void;
 	onToggleExpanded?: () => void;
 }
 
 const AIAssistantPanelHeader: React.FC<AIAssistantPanelHeaderProps> = ({
 	expanded = false,
+	newChatDisabled = false,
 	onClose,
+	onNewChat,
 	onToggleExpanded,
 }) => {
 	return (
@@ -28,6 +32,24 @@ const AIAssistantPanelHeader: React.FC<AIAssistantPanelHeaderProps> = ({
 
 				<ClayLayout.ContentCol>
 					<div className="ai-assistant-chat__panel-actions">
+						{onNewChat && (
+							<ClayButton
+								aria-label={Liferay.Language.get('new-chat')}
+								borderless
+								disabled={newChatDisabled}
+								displayType="unstyled"
+								onClick={onNewChat}
+								size="sm"
+								title={Liferay.Language.get('new-chat')}
+							>
+								<ClayIcon
+									className="ai-assistant-chat__panel-new-chat-button"
+									spritemap={Liferay.Icons.spritemap}
+									symbol="plus"
+								/>
+							</ClayButton>
+						)}
+
 						{onToggleExpanded && (
 							<>
 								<ClayButton
