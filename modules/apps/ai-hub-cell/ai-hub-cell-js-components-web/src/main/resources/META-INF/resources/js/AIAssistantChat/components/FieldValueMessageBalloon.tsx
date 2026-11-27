@@ -11,6 +11,52 @@ import React, {useState} from 'react';
 import '../chat.scss';
 import AIAssistantMessageBalloonIcon from './AIAssistantMessageBalloonIcon';
 
+// Only text and structure tags are kept, and no attribute that loads a
+// resource. Links keep DOMPurify's default URI check, which drops
+// javascript: URLs.
+
+const SANITIZE_CONFIG = {
+	ALLOW_DATA_ATTR: false,
+	ALLOWED_TAGS: [
+		'a',
+		'b',
+		'blockquote',
+		'br',
+		'caption',
+		'code',
+		'del',
+		'div',
+		'em',
+		'h1',
+		'h2',
+		'h3',
+		'h4',
+		'h5',
+		'h6',
+		'hr',
+		'i',
+		'li',
+		'ol',
+		'p',
+		'pre',
+		's',
+		'span',
+		'strong',
+		'sub',
+		'sup',
+		'table',
+		'tbody',
+		'td',
+		'tfoot',
+		'th',
+		'thead',
+		'tr',
+		'u',
+		'ul',
+	],
+	FORBID_ATTR: ['background', 'poster', 'src', 'srcset', 'style'],
+};
+
 interface FieldValueMessageBalloonProps {
 	onApply: () => void;
 	onRegenerate: () => void;
@@ -38,10 +84,15 @@ const FieldValueMessageBalloon: React.FC<FieldValueMessageBalloonProps> = ({
 								<div
 
 									// XSS: value is sanitized by DOMPurify, since
-									// rich text values are HTML by design
+									// rich text values are HTML by design. Nothing
+									// that loads a resource is kept, so a reply
+									// cannot leak chat data through a URL.
 
 									dangerouslySetInnerHTML={{
-										__html: DOMPurify.sanitize(value),
+										__html: DOMPurify.sanitize(
+											value,
+											SANITIZE_CONFIG
+										),
 									}}
 									key={name}
 								/>
