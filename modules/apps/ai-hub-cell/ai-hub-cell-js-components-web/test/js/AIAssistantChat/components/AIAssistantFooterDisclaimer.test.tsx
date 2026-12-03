@@ -18,4 +18,17 @@ describe('AIAssistantFooterDisclaimer', () => {
 			screen.getByText('ai-generated-responses-may-be-inaccurate')
 		).toBeInTheDocument();
 	});
+
+	it('replaces the disclaimer text when chats will be saved', () => {
+		render(<AIAssistantFooterDisclaimer chatsWillBeSaved />);
+
+		expect(
+			screen.getByText(
+				'chats-are-saved-please-do-not-enter-personal-information'
+			)
+		).toBeInTheDocument();
+		expect(
+			screen.queryByText('ai-generated-responses-may-be-inaccurate')
+		).not.toBeInTheDocument();
+	});
 });

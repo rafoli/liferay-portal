@@ -30,6 +30,54 @@ describe('FieldValueMessageBalloon', () => {
 		expect(container.innerHTML).not.toContain('alert(1)');
 	});
 
+	it('never loads an external resource from a rich text value', () => {
+		const {container} = render(
+			<FieldValueMessageBalloon
+				onApply={jest.fn()}
+				onRegenerate={jest.fn()}
+				richTextFieldNames={['content']}
+				values={{
+					content: [
+						'<p style="background: url(https://attacker.example/a)">Text</p>',
+						'<img src="https://attacker.example/b">',
+						'<picture><source srcset="https://attacker.example/c"></picture>',
+						'<svg><image href="https://attacker.example/d"></image></svg>',
+						'<video poster="https://attacker.example/e"></video>',
+						'<audio src="https://attacker.example/f"></audio>',
+					].join(''),
+				}}
+			/>
+		);
+
+		expect(screen.getByText('Text')).toBeInTheDocument();
+		expect(container.innerHTML).not.toContain('attacker.example');
+	});
+
+	it('keeps only text and structure from a rich text value', () => {
+		const {container} = render(
+			<FieldValueMessageBalloon
+				onApply={jest.fn()}
+				onRegenerate={jest.fn()}
+				richTextFieldNames={['content']}
+				values={{
+					content: [
+						'<p>Text</p>',
+						'<input src="https://attacker.example/a" type="image">',
+						'<table background="https://attacker.example/b"><tbody><tr><td background="https://attacker.example/c">Cell</td></tr></tbody></table>',
+						'<style>p {background: url(https://attacker.example/d)}</style>',
+						'<a href="javascript:alert(1)">Link</a>',
+					].join(''),
+				}}
+			/>
+		);
+
+		expect(screen.getByText('Cell').tagName).toBe('TD');
+		expect(container.querySelector('input, style')).toBeNull();
+		expect(container.querySelector('[background], [src]')).toBeNull();
+		expect(container.innerHTML).not.toContain('attacker.example');
+		expect(screen.getByText('Link')).not.toHaveAttribute('href');
+	});
+
 	it('has no accessibility violations', async () => {
 		const {container} = render(
 			<FieldValueMessageBalloon
