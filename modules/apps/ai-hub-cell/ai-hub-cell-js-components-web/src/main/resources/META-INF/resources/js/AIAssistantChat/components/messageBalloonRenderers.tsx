@@ -37,7 +37,10 @@ type MessageBalloonRenderers = {
 };
 
 function getFeedbackProps({chat, index, item}: MessageBalloonRenderContext) {
-	if (item.error) {
+
+	// A restored reply has no agents to report on, so it has no feedback
+
+	if (item.error || item.restored) {
 		return {};
 	}
 
