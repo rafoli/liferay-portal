@@ -145,6 +145,13 @@ const AIAssistantHost: React.FC = () => {
 		close();
 	};
 
+	// "New chat" starts an empty conversation. The previous chat stays
+	// stored in AI Hub.
+
+	const handleNewChat = Liferay.FeatureFlags['LPD-114111']
+		? () => setSessionKey((previousSessionKey) => previousSessionKey + 1)
+		: undefined;
+
 	const handleExpand = () => setExpanded(true);
 
 	const handleCollapse = () => setExpanded(false);
@@ -210,7 +217,9 @@ const AIAssistantHost: React.FC = () => {
 				>
 					<div className="ai-assistant ai-assistant-chat__dropdown-container">
 						<AIAssistantPanelHeader
+							newChatDisabled={chat.isRestoring}
 							onClose={handleClose}
+							onNewChat={handleNewChat}
 							onToggleExpanded={handleExpand}
 						/>
 
@@ -251,7 +260,9 @@ const AIAssistantHost: React.FC = () => {
 					behavior={activeCommand?.sidebarBehavior}
 					bodyNode={bodyNode}
 					id={sidebarId}
+					newChatDisabled={chat.isRestoring}
 					onCollapse={collapsible ? handleCollapse : undefined}
+					onNewChat={handleNewChat}
 					onOpenChange={(nextOpen) => {
 						if (!nextOpen) {
 							handleClose();

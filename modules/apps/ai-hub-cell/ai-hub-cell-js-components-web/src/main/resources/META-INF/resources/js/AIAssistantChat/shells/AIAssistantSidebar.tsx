@@ -16,7 +16,9 @@ interface AIAssistantSidebarProps {
 	behavior?: 'overlay' | 'push';
 	bodyNode: HTMLElement;
 	id?: string;
+	newChatDisabled?: boolean;
 	onCollapse?: () => void;
+	onNewChat?: () => void;
 	onOpenChange: (open: boolean) => void;
 	open: boolean;
 	pushContainer?: string;
@@ -28,7 +30,9 @@ const AIAssistantSidebar: React.FC<AIAssistantSidebarProps> = ({
 	behavior = 'push',
 	bodyNode,
 	id,
+	newChatDisabled,
 	onCollapse,
+	onNewChat,
 	onOpenChange,
 	open,
 	pushContainer = '#wrapper',
@@ -104,7 +108,9 @@ const AIAssistantSidebar: React.FC<AIAssistantSidebarProps> = ({
 			>
 				<AIAssistantPanelHeader
 					expanded
+					newChatDisabled={newChatDisabled}
 					onClose={() => onOpenChange(false)}
+					onNewChat={onNewChat}
 					onToggleExpanded={onCollapse}
 				/>
 
